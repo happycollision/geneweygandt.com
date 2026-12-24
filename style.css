@@ -1,0 +1,174 @@
+:root{--ink:#262b30;--red:#911;--link:var(--red);--wall:#d3d4cf;--rule:color-mix(in srgb,var(--ink) 30%,transparent);--side:clamp(1.25rem,4vw,4rem)}
+*,::before,::after{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body,h1,h2,h3,p,ol,ul,figure,blockquote{margin:0}
+ol,ul{padding:0;list-style:none}
+img,video,svg{display:block;max-width:100%}
+button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
+body{background:var(--wall);color:var(--ink);font:400 1.0625rem/1.55 "Public Sans",sans-serif}
+a{color:var(--link);font-weight:600;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
+h1,h2,h3{font-family:"Big Shoulders",sans-serif;font-weight:800}
+h2{font-size:2.25rem;line-height:1;margin-bottom:1rem}
+.nb,.yr{white-space:nowrap}
+
+/* Home: the name and media list painted on the wall beside Gene.
+   His hair ends 54% of the way across the photo and the text starts at 57%. Both are measured
+   from --w, the width the photo is drawn at, so they cannot meet at any window shape. */
+.hero{--w:min(100vw,195svh);--h:min(100svh,66.7vw);position:relative;min-height:var(--h);display:grid;grid-template-columns:calc(var(--w)*.57) minmax(0,48rem);overflow:hidden}
+.hero>img{position:absolute;inset:0 auto 0 0;width:var(--w);max-width:none;height:100%;object-fit:cover;object-position:54% 0}
+.hero::before{content:"";position:absolute;inset:0;z-index:1;background:linear-gradient(90deg,transparent calc(var(--w)*.48),rgb(214 215 211/.86) calc(var(--w)*.6));-webkit-mask:linear-gradient(transparent 42%,#000 66%);mask:linear-gradient(transparent 42%,#000 66%)}
+.paint{grid-column:2;position:relative;z-index:2;padding:calc(var(--h)*.045) var(--side) 2rem 0;margin-top:calc(var(--h)*.07)}
+.paint h1{font-size:clamp(3.75rem,calc(var(--w)*.094),12rem);line-height:.9;text-transform:uppercase;letter-spacing:-.005em;opacity:.9}
+.line{font-size:1.125rem;font-weight:500;margin:1.4rem 0 1.5rem}
+.row{border-top:2px solid color-mix(in srgb,var(--ink) 75%,transparent)}
+.row:last-child{border-bottom:2px solid color-mix(in srgb,var(--ink) 75%,transparent)}
+.row summary,a.row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem 0;cursor:pointer;list-style:none;font:700 1.5rem/1.2 "Big Shoulders",sans-serif;letter-spacing:.01em;color:inherit;text-decoration:none}
+.row summary::-webkit-details-marker{display:none}
+.row span{font:500 .95rem "Public Sans",sans-serif}
+.row summary:hover,.row[open] summary,a.row:hover{color:var(--link)}
+.open{padding:.15rem 0 1.1rem}
+.open video{width:100%;max-width:calc(var(--w)*.33);aspect-ratio:16/9;background:#000}
+.demo{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.9rem}
+.demo button{width:44px;height:44px;border-radius:50%;background:var(--red);display:grid;place-items:center}
+.demo button svg{width:18px;height:18px;fill:#fff}
+.demo .pause,.playing .play{display:none}
+.demo.playing .pause{display:block}
+.wave{position:relative;height:44px}
+.bars{position:absolute;inset:0;width:100%;height:100%;fill:var(--ink);opacity:.35}
+.bars.played{fill:var(--link);opacity:1;clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.wave input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
+.wave:has(:focus-visible){outline:3px solid var(--link);outline-offset:3px}
+.time{font-size:.95rem;font-variant-numeric:tabular-nums;white-space:nowrap}
+.get{display:inline-block;margin:.5rem 0 0 calc(44px + .9rem);font-size:.95rem}
+
+/* Book Gene: beside the unions on the home page and in the theatre page's header, jumping to the contact details */
+.book{display:inline-block;white-space:nowrap;background:var(--red);color:#fff;padding:.55rem 1.1rem;font:700 1.35rem/1.2 "Big Shoulders",sans-serif;letter-spacing:.01em;text-decoration:none}
+.book:hover{background:var(--ink)}
+/* Keeps the button beside AEA when the line wraps, and under it when the column is too narrow for both. */
+.union{display:inline-flex;align-items:baseline;gap:1rem;margin-top:.35rem}
+@media (max-width:332px),(min-width:641px) and (max-width:749px){.union{display:inline}.union .book{margin-top:.7rem}}
+#book{scroll-margin-top:1.5rem}
+@media (prefers-reduced-motion:no-preference){html{scroll-behavior:smooth}}
+
+/* Praise: a solid red block on both pages */
+.praise{background:var(--red);color:#fff;padding:clamp(2.75rem,5.5vw,5rem) var(--side)}
+.praise :focus-visible{outline-color:#fff}
+.praise a{color:inherit}
+.praise ul{max-width:84rem;margin:0 auto;display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.5rem clamp(2rem,4vw,4rem)}
+.praise blockquote{font:700 clamp(1.7rem,2.5vw,2.4rem)/1.08 "Big Shoulders",sans-serif;text-wrap:balance;hanging-punctuation:first}
+.praise p{margin-top:.8rem}
+.praise .lead{grid-column:1/-1}
+.praise .lead blockquote{font-size:clamp(3rem,8.4vw,8.5rem);line-height:.92;font-weight:800}
+
+.cols{max-width:76rem;margin:0 auto;padding:clamp(3rem,6vw,5.5rem) var(--side);display:grid;grid-template-columns:minmax(0,1.7fr) minmax(0,1fr);gap:3rem clamp(2.5rem,6vw,6rem)}
+.cols section+section{margin-top:2.75rem}
+.cols p+p{margin-top:1rem}
+.more{margin-top:1.1rem}
+.credits li{display:grid;grid-template-columns:5.8rem minmax(0,1.35fr) minmax(0,1fr);gap:0 1rem;padding:.6rem 0;border-top:1px solid var(--rule)}
+.show{font-weight:700}
+.where{grid-column:2}
+.role{grid-column:3;grid-row:1/3}
+
+/* Theatre page */
+.chicago{max-width:76rem;margin:0 auto;padding:0 var(--side) clamp(2.5rem,5vw,4rem)}
+.chicago .credits{columns:2;column-gap:clamp(2.5rem,6vw,6rem)}
+.chicago li{break-inside:avoid}
+.top{background:url(/img/wall.jpg) center/cover;padding:clamp(1rem,2.2vw,2rem) var(--side) clamp(1rem,2vw,1.75rem);display:flex;align-items:baseline;gap:.6rem 1.75rem;flex-wrap:wrap}
+.top h1{font-size:clamp(4rem,9.5vw,10rem);line-height:.9;text-transform:uppercase}
+.top h1 a{color:inherit;font-weight:inherit;text-decoration:none;opacity:.9}
+.top h1 a:hover{color:var(--link)}
+.top p{font:700 clamp(1.75rem,2.6vw,2.5rem)/1.2 "Big Shoulders",sans-serif}
+.top .book{margin-left:auto}
+/* 68vw keeps the open photo wide enough for two people on tall, narrow windows. */
+.roles{display:flex;height:clamp(23rem,min(68svh,68vw),47rem);gap:4px;background:var(--ink)}
+.roles button{position:relative;flex:1 1 0;min-width:0;overflow:hidden;text-align:left;color:#fff;transition:flex-grow .55s cubic-bezier(.2,.8,.2,1)}
+.roles button[aria-pressed=true]{flex-grow:5.2}
+.roles img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:var(--at);transition:object-position .55s cubic-bezier(.2,.8,.2,1)}
+.roles button[aria-pressed=true] img{object-position:var(--open,var(--at))}
+.roles button::after{content:"";position:absolute;inset:35% 0 0;background:linear-gradient(transparent,rgb(0 0 0/.88));opacity:.35;transition:opacity .3s}
+.roles button[aria-pressed=true]::after{opacity:1}
+.roles button:focus-visible{outline-color:#fff;outline-offset:-6px}
+.cap{position:absolute;z-index:1;left:1.5rem;right:1.5rem;bottom:1.3rem;opacity:0;transition:opacity .15s}
+[aria-pressed=true] .cap{opacity:1;transition:opacity .25s .3s}
+.roles button:not([aria-pressed=true]) .cap{width:30rem}
+.cap b{display:block;font:800 clamp(2.4rem,4.4vw,4.2rem)/.95 "Big Shoulders",sans-serif}
+.cap span{display:block;margin-top:.35rem}
+.cap .said{margin-top:.8rem;font-weight:600;max-width:34rem}
+.watch{padding:clamp(3rem,6vw,5.5rem) var(--side);max-width:92rem;margin:0 auto}
+.watch>h2:not(:first-child){margin-top:3.5rem}
+.vids{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2rem 1.5rem}
+.vids.two{grid-template-columns:repeat(2,minmax(0,1fr))}
+.yt{position:relative;display:block;aspect-ratio:16/9;background:#000;overflow:hidden}
+.yt img{width:100%;height:100%;object-fit:cover}
+.yt svg{position:absolute;left:.9rem;bottom:.9rem;width:clamp(44px,17%,60px);transition:transform .2s}
+.yt:hover svg{transform:scale(1.08)}
+.yt iframe{position:absolute;inset:0;width:100%;height:100%;border:0}
+.vids h3{font-size:1.5rem;line-height:1.1;margin-top:.7rem}
+.vids p{font-size:1rem;margin-top:.15rem}
+.disc{fill:var(--red)}.tri{fill:#fff}
+.foot{max-width:76rem;margin:0 auto;padding:0 var(--side) 3rem;font-size:.95rem}
+
+/* The large video player. --pw is the widest 16:9 picture that fits under its title bar. */
+.player{--pw:min(100vw - 2rem,(100svh - 5.5rem)*16/9,100rem);width:100%;height:100%;max-width:none;max-height:none;margin:0;padding:0;border:0;background:rgb(16 18 20/.95);color:#fff}
+.player[open]{display:grid;place-content:center}
+.player:focus-visible{outline:0}
+.player::backdrop{background:none}
+.player header{display:flex;justify-content:space-between;align-items:center;gap:1rem;width:var(--pw);height:3.5rem}
+.player h2{font-size:1.75rem;margin:0}
+.player button{background:var(--red);padding:.4rem 1rem;font:700 1.25rem/1.2 "Big Shoulders",sans-serif;letter-spacing:.01em}
+.player button:hover{background:#fff;color:var(--ink)}
+.player :focus-visible{outline-color:#fff}
+.player :is(video,iframe){display:block;width:var(--pw);aspect-ratio:16/9;border:0;background:#000}
+html:has(.player[open]){overflow:hidden}
+
+@media (max-width:1000px){
+ .chicago .credits{columns:1}
+ .open video{max-width:none}
+}
+@media (max-width:820px){
+ .praise ul{grid-template-columns:minmax(0,1fr)}
+ .cols{grid-template-columns:minmax(0,1fr)}
+ .top h1{width:100%;font-size:13.9vw}
+}
+@media (min-aspect-ratio:195/100){
+ .hero>img{-webkit-mask:linear-gradient(90deg,#000 78%,transparent);mask:linear-gradient(90deg,#000 78%,transparent)}
+}
+@media (max-width:640px){
+ .hero{display:block;min-height:0}
+ .hero::before{display:none}
+ .hero>img{position:static;height:auto;width:100%;aspect-ratio:1/1.02;max-height:max(50svh,48vw);object-position:22% 0;-webkit-mask:none;mask:none}
+ .paint{padding:1.4rem var(--side) 2.5rem;margin:0}
+ .paint h1{font-size:23vw;line-height:.88}
+ .roles{height:auto;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+ .roles button,.roles button[aria-pressed=true]{flex:0 0 86%;height:clamp(26rem,112vw,60svh);scroll-snap-align:center}
+ .roles button::after{opacity:1}
+ .roles img{object-position:var(--open,var(--at))}
+ .cap,.roles button:not([aria-pressed=true]) .cap{opacity:1;width:auto}
+}
+@media (min-width:480px) and (max-width:640px){
+ .paint h1{font-size:14.8vw}
+ .vids{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+@media (min-width:641px) and (max-width:700px){
+ .row summary,a.row{font-size:1.35rem;gap:.5rem}
+ .row span{font-size:.85rem}
+}
+@media (max-width:479px){
+ .vids,.vids.two{grid-template-columns:minmax(0,1fr)}
+}
+@media (max-width:540px){
+ .credits li{grid-template-columns:5.4rem minmax(0,1fr)}
+ .role{grid-column:2;grid-row:auto}
+}
+/* Dark mode follows the visitor's system setting. The wall goes near-black and the ink light. Red text and lines
+   brighten to stay readable on it; red fills keep #911 so white text on them stays readable. */
+@media (prefers-color-scheme:dark){
+ :root{--ink:#dddcd6;--link:#f0716b;--wall:#17191c;color-scheme:dark}
+ /* The brick beside Gene fades into the dark, as if he stands in a spotlight. */
+ .hero::before{background:linear-gradient(90deg,transparent calc(var(--w)*.5),rgb(23 25 28/.92) calc(var(--w)*.6));-webkit-mask:none;mask:none}
+ .top{background-image:linear-gradient(rgb(23 25 28/.85),rgb(23 25 28/.85)),url(/img/wall.jpg)}
+ .roles{background:var(--wall)}
+ .book:hover,.player button:hover{background:var(--ink);color:var(--wall)}
+}
+@media (prefers-reduced-motion:reduce){*,::before,::after{transition:none!important}}
