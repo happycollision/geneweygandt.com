@@ -1,0 +1,26 @@
+#!/usr/bin/env bash
+# Prepares an Amp orb. The live site is plain HTML, CSS and JavaScript on the gh-pages branch, with no build
+# step, so setup checks that branch out at gh-pages/ and installs nothing. The 2015 Grunt and Jekyll build on
+# master is retired; do not run its deploy, which would overwrite gh-pages with the old site.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+echo "== gh-pages worktree"
+time {
+	# A clone of master alone fetches only master; add gh-pages so origin/gh-pages exists and can be tracked.
+	git config --get-all remote.origin.fetch | grep -qE '^\+?refs/heads/(\*|gh-pages):' ||
+		git config --add remote.origin.fetch +refs/heads/gh-pages:refs/remotes/origin/gh-pages
+	git fetch --quiet origin +refs/heads/gh-pages:refs/remotes/origin/gh-pages
+	if [ -e gh-pages/.git ]; then
+		echo "gh-pages/ exists; .agents/resume fast-forwards it"
+	else
+		git worktree prune
+		git worktree add --quiet --no-track -B gh-pages gh-pages origin/gh-pages
+		# Set by hand because --track can refuse a branch the clone did not start with; git pull and push need it.
+		git config branch.gh-pages.remote origin
+		git config branch.gh-pages.merge refs/heads/gh-pages
+	fi
+}
+
+echo "== tools"
+command -v bun >/dev/null || { echo "bun is missing; .amp/services.yaml needs it to serve the site" >&2; exit 1; }

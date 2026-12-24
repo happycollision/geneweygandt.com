@@ -3,6 +3,13 @@
 # Ignore hidden folders #
 # This takes care of .tmp, .sass-cache, and many others #
 .*/
+# Amp orb setup and services, but not the orb's generated files
+!.agents/
+!.amp/
+.amp/*
+!.amp/services.yaml
+# The gh-pages worktree that .agents/setup checks out
+/gh-pages/
 
 # Ignore OS generated files #
 .DS_Store*

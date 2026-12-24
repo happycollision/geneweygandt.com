@@ -1,0 +1,9 @@
+services:
+  site:
+    command: bun .agents/serve.js
+    portal:
+      title: geneweygandt.com
+      description: The gh-pages checkout in gh-pages/, served as GitHub Pages serves it.
+    portals:
+      - url: /theatre/
+        title: Theatre page
