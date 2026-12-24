@@ -1,4 +1,4 @@
-:root{--ink:#262b30;--red:#911;--wall:#d3d4cf;--rule:rgb(38 43 48/.3);--side:clamp(1.25rem,4vw,4rem)}
+:root{--ink:#262b30;--red:#911;--link:var(--red);--wall:#d3d4cf;--rule:color-mix(in srgb,var(--ink) 30%,transparent);--side:clamp(1.25rem,4vw,4rem)}
 *,::before,::after{box-sizing:border-box}
 html{-webkit-text-size-adjust:100%}
 body,h1,h2,h3,p,ol,ul,figure,blockquote{margin:0}
@@ -6,8 +6,8 @@ ol,ul{padding:0;list-style:none}
 img,video,svg{display:block;max-width:100%}
 button{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer}
 body{background:var(--wall);color:var(--ink);font:400 1.0625rem/1.55 "Public Sans",sans-serif}
-a{color:var(--red);font-weight:600;text-underline-offset:.2em;text-decoration-thickness:1px}
-:focus-visible{outline:3px solid var(--red);outline-offset:3px}
+a{color:var(--link);font-weight:600;text-underline-offset:.2em;text-decoration-thickness:1px}
+:focus-visible{outline:3px solid var(--link);outline-offset:3px}
 h1,h2,h3{font-family:"Big Shoulders",sans-serif;font-weight:800}
 h2{font-size:2.25rem;line-height:1;margin-bottom:1rem}
 .nb,.yr{white-space:nowrap}
@@ -21,12 +21,12 @@ h2{font-size:2.25rem;line-height:1;margin-bottom:1rem}
 .paint{grid-column:2;position:relative;z-index:2;padding:calc(var(--h)*.045) var(--side) 2rem 0;margin-top:calc(var(--h)*.07)}
 .paint h1{font-size:clamp(3.75rem,calc(var(--w)*.094),12rem);line-height:.9;text-transform:uppercase;letter-spacing:-.005em;opacity:.9}
 .line{font-size:1.125rem;font-weight:500;margin:1.4rem 0 1.5rem}
-.row{border-top:2px solid rgb(38 43 48/.75)}
-.row:last-child{border-bottom:2px solid rgb(38 43 48/.75)}
+.row{border-top:2px solid color-mix(in srgb,var(--ink) 75%,transparent)}
+.row:last-child{border-bottom:2px solid color-mix(in srgb,var(--ink) 75%,transparent)}
 .row summary,a.row{display:flex;justify-content:space-between;align-items:baseline;gap:1rem;padding:.7rem 0;cursor:pointer;list-style:none;font:700 1.5rem/1.2 "Big Shoulders",sans-serif;letter-spacing:.01em;color:inherit;text-decoration:none}
 .row summary::-webkit-details-marker{display:none}
 .row span{font:500 .95rem "Public Sans",sans-serif}
-.row summary:hover,.row[open] summary,a.row:hover{color:var(--red)}
+.row summary:hover,.row[open] summary,a.row:hover{color:var(--link)}
 .open{padding:.15rem 0 1.1rem}
 .open video{width:100%;max-width:calc(var(--w)*.33);aspect-ratio:16/9;background:#000}
 .demo{display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:.9rem}
@@ -36,9 +36,9 @@ h2{font-size:2.25rem;line-height:1;margin-bottom:1rem}
 .demo.playing .pause{display:block}
 .wave{position:relative;height:44px}
 .bars{position:absolute;inset:0;width:100%;height:100%;fill:var(--ink);opacity:.35}
-.bars.played{fill:var(--red);opacity:1;clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
+.bars.played{fill:var(--link);opacity:1;clip-path:inset(0 calc(100% - var(--p,0%)) 0 0)}
 .wave input{position:absolute;inset:0;width:100%;height:100%;margin:0;opacity:0;cursor:pointer}
-.wave:has(:focus-visible){outline:3px solid var(--red);outline-offset:3px}
+.wave:has(:focus-visible){outline:3px solid var(--link);outline-offset:3px}
 .time{font-size:.95rem;font-variant-numeric:tabular-nums;white-space:nowrap}
 .get{display:inline-block;margin:.5rem 0 0 calc(44px + .9rem);font-size:.95rem}
 
@@ -77,7 +77,7 @@ h2{font-size:2.25rem;line-height:1;margin-bottom:1rem}
 .top{background:url(/img/wall.jpg) center/cover;padding:clamp(1rem,2.2vw,2rem) var(--side) clamp(1rem,2vw,1.75rem);display:flex;align-items:baseline;gap:.6rem 1.75rem;flex-wrap:wrap}
 .top h1{font-size:clamp(4rem,9.5vw,10rem);line-height:.9;text-transform:uppercase}
 .top h1 a{color:inherit;font-weight:inherit;text-decoration:none;opacity:.9}
-.top h1 a:hover{color:var(--red)}
+.top h1 a:hover{color:var(--link)}
 .top p{font:700 clamp(1.75rem,2.6vw,2.5rem)/1.2 "Big Shoulders",sans-serif}
 .top .book{margin-left:auto}
 /* 68vw keeps the open photo wide enough for two people on tall, narrow windows. */
@@ -160,5 +160,15 @@ html:has(.player[open]){overflow:hidden}
 @media (max-width:540px){
  .credits li{grid-template-columns:5.4rem minmax(0,1fr)}
  .role{grid-column:2;grid-row:auto}
+}
+/* Dark mode follows the visitor's system setting. The wall goes near-black and the ink light. Red text and lines
+   brighten to stay readable on it; red fills keep #911 so white text on them stays readable. */
+@media (prefers-color-scheme:dark){
+ :root{--ink:#dddcd6;--link:#f0716b;--wall:#17191c;color-scheme:dark}
+ /* The brick beside Gene fades into the dark, as if he stands in a spotlight. */
+ .hero::before{background:linear-gradient(90deg,transparent calc(var(--w)*.5),rgb(23 25 28/.92) calc(var(--w)*.6));-webkit-mask:none;mask:none}
+ .top{background-image:linear-gradient(rgb(23 25 28/.85),rgb(23 25 28/.85)),url(/img/wall.jpg)}
+ .roles{background:var(--wall)}
+ .book:hover,.player button:hover{background:var(--ink);color:var(--wall)}
 }
 @media (prefers-reduced-motion:reduce){*,::before,::after{transition:none!important}}
