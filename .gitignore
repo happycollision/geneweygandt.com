@@ -1,46 +1,4 @@
-# .gitignore for Yeoman-Jekyll projects
-
-# Ignore hidden folders #
-# This takes care of .tmp, .sass-cache, and many others #
-.*/
-# Amp orb setup and services, but not the orb's generated files
-!.agents/
-!.amp/
+.DS_Store
+# Amp orb files, except the service definition
 .amp/*
 !.amp/services.yaml
-# The gh-pages worktree that .agents/setup checks out
-/gh-pages/
-
-# Ignore OS generated files #
-.DS_Store*
-ehthumbs.db
-Icon?
-Thumbs.db
-
-# Always-ignore files and folders #
-*.diff
-*.err
-*.log
-*.orig
-*.rej
-*.swn
-*.swo
-*.swp
-._*
-*~
-
-# Ignore packages #
-*.7z
-*.dmg
-*.gz
-*.iso
-*.jar
-*.rar
-*.tar
-*.zip
-
-# Ignore for Yeoman-Jekyll projects #
-app/_bower_components
-dist
-node_modules
-.tmp
